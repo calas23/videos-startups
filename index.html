@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vidéos pour startups</title>
+<meta name="claude:search" content="Page de présentation d'un créateur de vidéos pour les startups qui ont levé des fonds. Elle propose une offre par stade de levée, explique la fabrication en quatre étapes et répond aux questions courantes ; les premières vidéos sont gratuites. Fond blanc et bleu nuit, titres serrés, violet pour les boutons et les étapes. Aussi : landing page, page d'atterrissage, site vitrine.">
+<meta name="description" content="Des vidéos pour les startups qui ont levé des fonds et qui doivent vendre. Une offre par stade de levée. Les premières vidéos sont gratuites.">
+<link rel="icon" href="img/icone.png">
+<style>
+/* VOICE occasion : la page d'un créateur qui se lance, posée et franche, à la première personne
+   IDEA une page de vente directe à la manière d'Acquisition.com : le résultat en titre, l'offre tout de suite, les objections ensuite
+   PICTURE aucune pour l'instant : la vidéo de présentation prendra la place du premier écran quand elle existera
+   COLOUR les couleurs d'Acquisition.com (relevées sur leur site le 2026-12-11) : blanc, bleu nuit #131628, gris clair #efefee, violet #6f00ff pour ce qu'on clique
+   TYPE Oswald pour les titres, Inter pour le texte, toutes deux servies par la page
+   LAYOUT ordinateur : titre à gauche, l'offre gratuite à droite ; téléphone : titre, puis l'offre */
+@font-face{font-family:"Oswald";src:url(fonts/oswald.woff) format("woff");font-weight:300 700;font-display:swap}
+@font-face{font-family:"Inter";src:url(fonts/inter.woff) format("woff");font-weight:400 700;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#131628);--ink:light-dark(#131628,#f5f5f7);--mute:light-dark(#585d6e,#aab0c4);--line:light-dark(#e1e1e6,#2b3050);--sheet:light-dark(#efefee,#1c2140);--rec:light-dark(#6f00ff,#8a3dff);--onrec:#ffffff;--frame:#131628;--deep:light-dark(#131628,#0b0d1a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.6 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:3px}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+:focus-visible{outline:3px solid var(--rec);outline-offset:3px}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+.t{font-family:"Oswald","Arial Narrow",Arial,sans-serif;font-weight:600;letter-spacing:-.01em;line-height:1.05;text-wrap:balance}
+h2.t{font-size:clamp(30px,3.6vw,44px);max-width:20em}
+.mute{color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:4px;background:var(--rec);color:var(--onrec);font-weight:700;font-size:17px;text-decoration:none;border:0;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.btn svg{width:20px;height:20px;flex:none}
+.rec{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--rec);flex:none}
+
+/* en-tête */
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{width:40px;height:40px;border-radius:50%;background:var(--frame)}
+.brand b{display:block;font-size:17px}
+.brand span{display:block;font-size:14px;color:var(--mute);line-height:1.3}
+.nav{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.nav a{text-decoration:none;font-weight:500}
+.nav a:hover{text-decoration:underline}
+.nav .btn{min-height:44px;padding:0 18px;font-size:16px}
+
+/* premier écran */
+.hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-areas:"text offer";gap:0 clamp(24px,4vw,64px);align-items:end}
+.hero>.intro{grid-area:text}
+.hero>.offer{grid-area:offer}
+h1.t{font-size:clamp(40px,5.2vw,66px);max-width:13em}
+.lead{font-size:clamp(17px,1.5vw,19px);margin-top:20px;max-width:34em;text-wrap:pretty}
+.offer{background:var(--sheet);border-left:4px solid var(--rec);padding:24px 24px 22px}
+.offer h2{font-size:26px;display:flex;gap:10px;align-items:center}
+.offer p{margin-top:10px;text-wrap:pretty}
+.offer .btn{margin-top:18px;width:100%}
+.offer small{display:block;margin-top:12px;font-size:14px;color:var(--mute);line-height:1.45}
+
+
+/* pour qui */
+.why{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,5vw,80px)}
+.why p{margin-top:16px;max-width:36em;text-wrap:pretty}
+.who h3{font-size:16px;font-weight:700;margin-bottom:10px}
+.who li{position:relative;padding:12px 0 12px 26px;border-top:1px solid var(--line)}
+.who li::before{content:"";position:absolute;left:2px;top:21px;width:10px;height:10px;border-radius:50%;background:var(--rec)}
+.who li.no::before{background:transparent;border:2px solid var(--mute)}
+.who li.no{color:var(--mute)}
+
+/* les offres : une route de levée, trois arrêts */
+.offres{background:var(--sheet)}
+.offres>.wrap>p{margin-top:14px;max-width:44em}
+.road{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,32px);margin-top:clamp(36px,4vw,56px);padding-top:34px}
+.road::before{content:"";position:absolute;left:0;right:0;top:9px;height:3px;background:repeating-linear-gradient(90deg,var(--ink) 0 14px,transparent 14px 22px);opacity:.35}
+.stop{position:relative;background:var(--bg);border:1px solid var(--line);padding:22px 22px 24px;display:flex;flex-direction:column}
+.stop::before{content:"";position:absolute;left:22px;top:-34px;width:20px;height:20px;border-radius:50%;background:var(--rec);box-shadow:0 0 0 6px var(--sheet)}
+.stage{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.stage b{font-family:"Oswald","Arial Narrow",Arial,sans-serif;font-size:22px;font-weight:600}
+.stage span{font-size:14px;color:var(--mute);white-space:nowrap}
+.stop h3{font-size:24px;margin-top:10px}
+.stop dl{margin-top:14px;display:grid;gap:10px}
+.stop dt{font-size:13px;font-weight:600;color:var(--mute)}
+.stop dd{font-size:15.5px;line-height:1.5}
+.gift{margin-top:auto;padding-top:16px}
+.gift p{border-top:1px solid var(--line);padding-top:12px;font-size:15px;display:flex;gap:10px;align-items:baseline}
+.gift strong{color:var(--rec);white-space:nowrap}
+.scale{margin-top:16px;font-size:14px;color:var(--mute)}
+
+/* fabrication */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,2.4vw,32px);margin-top:clamp(28px,3vw,40px)}
+.steps svg{width:64px;height:64px;color:var(--ink)}
+.steps h3{font-size:17px;font-weight:700;margin-top:14px;line-height:1.3}
+.steps p{margin-top:6px;font-size:15.5px;color:var(--mute);text-wrap:pretty}
+.delay{margin-top:28px;display:flex;align-items:center;gap:12px;font-weight:600}
+
+/* le gratuit */
+.deal{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,80px);align-items:start}
+.deal ul{display:grid;gap:0}
+.deal li{padding:14px 0;border-top:1px solid var(--line)}
+.deal li b{display:block}
+.deal li span{color:var(--mute);font-size:15.5px}
+
+/* qui je suis */
+.me{background:var(--sheet)}
+.me .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:center}
+.me img{width:clamp(88px,10vw,120px);height:auto;border-radius:50%;background:var(--frame)}
+.me p{margin-top:10px;max-width:46em;text-wrap:pretty}
+
+/* questions */
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px clamp(24px,4vw,64px);margin-top:clamp(24px,3vw,36px)}
+.faq div{padding:18px 0;border-top:1px solid var(--line)}
+.faq h3{font-size:18px;font-weight:700;line-height:1.35}
+.faq p{margin-top:8px;color:var(--mute);text-wrap:pretty}
+.nowrap{white-space:nowrap}
+
+/* fin */
+.end{background:var(--deep);color:#f5f5f7}
+.end .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.end h2{color:#fff}
+.end p{color:#c3c6d6;margin-top:10px;max-width:34em}
+.end .btn{background:#6f00ff;color:#fff}
+.foot{font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+.foot .wrap{display:flex;justify-content:space-between;gap:12px 32px;flex-wrap:wrap}
+.foot summary{cursor:pointer;color:var(--ink)}
+.foot details p{margin-top:8px;max-width:52em}
+
+@media(max-width:1000px){
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .road{grid-template-columns:minmax(0,1fr);padding-top:0;padding-left:34px}
+  .road::before{left:9px;right:auto;top:0;bottom:0;width:3px;height:auto;background:repeating-linear-gradient(180deg,var(--ink) 0 14px,transparent 14px 22px)}
+  .stop::before{left:-34px;top:24px}
+}
+@media(max-width:760px){
+  .nav a:not(.btn){display:none}
+  .why,.deal{grid-template-columns:minmax(0,1fr)}
+  .hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"text" "offer";align-items:start}
+  .hero>.offer{margin-top:24px}
+  .faq{grid-template-columns:minmax(0,1fr)}
+  .me .wrap{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .steps li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 16px}
+  .steps svg{width:56px;height:56px;grid-row:span 2}
+  .steps h3{margin-top:4px}
+  .brand>span>span{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="band" style="padding-block:0">
+  <div class="wrap top">
+    <a class="brand" href="#haut"><img src="img/logo.webp" alt="" width="40" height="40"><span><b>Loïck Senot</b><span>Vidéos pour startups</span></span></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#offres">Les offres</a>
+      <a href="#fabrication">Comment ça se passe</a>
+      <a href="#questions">Questions</a>
+      <a class="btn" href="https://www.linkedin.com/in/loick-senot/" rel="noopener">Me contacter</a>
+    </nav>
+  </div>
+</header>
+
+<main id="haut">
+  <section class="band">
+    <div class="wrap">
+      <div class="hero">
+        <div class="intro">
+          <h1 class="t">Vos prospects connaissent votre produit avant le premier appel.</h1>
+          <p class="lead">Je fabrique les vidéos des startups qui ont levé des fonds et qui doivent vendre, avec une offre pour chaque stade de levée. Vous m’envoyez votre deck, je fais le reste. Vous n’avez rien à filmer.</p>
+        </div>
+        <aside class="offer" aria-labelledby="gratuit">
+          <h2 class="t" id="gratuit"><span class="rec" aria-hidden="true"></span>Les premières vidéos sont gratuites</h2>
+          <p>Je lance mon activité. En échange, je vous demande vos retours francs et votre aide pour progresser.</p>
+          <a class="btn" href="https://www.linkedin.com/in/loick-senot/" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1v5.46h-4v-4.84c0-1.16-.02-2.64-1.6-2.64-1.62 0-1.86 1.26-1.86 2.56v4.92h-4v-11Z"/></svg>
+            Écrivez-moi sur LinkedIn</a>
+          <small>Envoyez-moi votre site ou votre deck. Je vous réponds sous 48 h avec une idée de vidéo pour votre startup.</small>
+        </aside>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap why">
+      <div>
+        <h2 class="t">Une levée ne vend rien toute seule.</h2>
+        <p>Après une levée, il faut recruter, vendre et préparer la suivante. C’est la vente qui presse le plus, et c’est là qu’une vidéo aide le plus : un prospect qui vous a déjà vu arrive au rendez-vous en sachant ce que vous faites, pour qui, et pourquoi vous plutôt qu’un autre.</p>
+        <p>Une vidéo travaille aussi quand vous dormez. Elle reste sur votre site et sur LinkedIn, et vos commerciaux l’envoient avant chaque appel.</p>
+      </div>
+      <div class="who">
+        <h3>Je travaille d’abord avec</h3>
+        <ul>
+          <li>les startups qui vendent un produit ou un service, à des entreprises comme au grand public ;</li>
+          <li>les fondateurs qui veulent se montrer sur LinkedIn sans passer des heures devant une caméra.</li>
+          <li class="no">La vidéo vous servira moins tôt si votre levée finance surtout de la recherche et que vous ne vendez pas avant deux ans.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band offres" id="offres">
+    <div class="wrap">
+      <h2 class="t">Une offre pour chaque stade de levée</h2>
+      <p>Une startup en pré-amorçage et une startup en série A n’ont pas les mêmes besoins. Chaque offre part de ce que vous devez vendre au stade où vous en êtes.</p>
+      <ol class="road">
+        <li class="stop">
+          <div class="stage"><b>Pré-amorçage</b><span>souvent moins d’1 M€</span></div>
+          <h3 class="t">La vidéo qui explique votre produit</h3>
+          <dl>
+            <dt>Votre besoin</dt><dd>Trouver vos premiers clients, alors que personne ne connaît encore votre produit.</dd>
+            <dt>La vidéo</dt><dd>60 à 90 secondes d’animation : le problème, votre produit, pour qui.</dd>
+            <dt>Où elle sert</dt><dd>Sur votre site, en rendez-vous et dans vos messages de prospection.</dd>
+          </dl>
+          <div class="gift"><p><strong>Offert</strong>La vidéo entière.</p></div>
+        </li>
+        <li class="stop">
+          <div class="stage"><b>Amorçage</b><span>souvent 1 à 4 M€</span></div>
+          <h3 class="t">Le mois de lancement</h3>
+          <dl>
+            <dt>Votre besoin</dt><dd>Accélérer vos ventes : vos prospects doivent vous avoir vu avant le premier appel.</dd>
+            <dt>Les vidéos</dt><dd>Une vidéo de 2 à 3 minutes qui présente votre startup et sa levée, puis quatre extraits courts que le fondateur publie sur LinkedIn pendant un mois.</dd>
+            <dt>Où elles servent</dt><dd>Sur LinkedIn d’abord, puis sur votre site et dans vos e-mails.</dd>
+          </dl>
+          <div class="gift"><p><strong>Offert</strong>La vidéo de présentation.</p></div>
+        </li>
+        <li class="stop">
+          <div class="stage"><b>Série A</b><span>souvent 5 à 20 M€</span></div>
+          <h3 class="t">Votre rendez-vous régulier</h3>
+          <dl>
+            <dt>Votre besoin</dt><dd>Vous imposer sur votre marché, être le nom auquel l’acheteur pense en premier.</dd>
+            <dt>Les vidéos</dt><dd>Une vidéo longue par mois sur votre domaine (comment ça marche, l’histoire du métier, vos clients), et ses formats courts.</dd>
+            <dt>Où elles servent</dt><dd>Sur YouTube, LinkedIn et votre site.</dd>
+          </dl>
+          <div class="gift"><p><strong>Offert</strong>Le premier épisode.</p></div>
+        </li>
+      </ol>
+      <p class="scale">Les montants sont des ordres de grandeur pour la France. Vous êtes entre deux stades ? On choisit ensemble ce qui vous aidera le plus à vendre.</p>
+    </div>
+  </section>
+
+  <section class="band" id="fabrication">
+    <div class="wrap">
+      <h2 class="t">Comment ça se passe</h2>
+      <ol class="steps">
+        <li>
+          <svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><rect x="10" y="14" width="44" height="30" rx="2"/><path d="M18 36l8-9 6 6 7-9 7 12"/><path d="M26 44l-4 10M38 44l4 10M18 54h28"/></svg>
+          <h3>Vous m’envoyez votre deck et votre site</h3>
+          <p>Ou ce que vous montrez à vos clients. Un appel de vingt minutes si quelque chose n’est pas clair.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M14 8h26l10 10v38H14z"/><path d="M40 8v10h10M21 28h22M21 36h22M21 44h14"/><path d="M44 40l10-10 4 4-10 10-5 1z" fill="var(--rec)" stroke="var(--rec)"/></svg>
+          <h3>J’écris le script, vous le corrigez</h3>
+          <p>Rien ne part en fabrication sans votre accord sur le texte.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><rect x="8" y="24" width="48" height="30" rx="2"/><path d="M8 24l46-12 2 8"/><path d="M18 21l6 3M30 18l6 3M42 15l6 3"/><circle cx="20" cy="39" r="3" fill="var(--rec)" stroke="var(--rec)"/></svg>
+          <h3>Je fabrique la vidéo</h3>
+          <p>Animation, voix off, musique et sous-titres, dans le style qui parle à vos clients.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M10 14h44v28H30l-12 10v-10h-8z"/><path d="M22 28l6 6 14-14" stroke="var(--rec)"/></svg>
+          <h3>Vous la publiez et vous me dites ce que vous en pensez</h3>
+          <p>C’est tout ce que je vous demande pour les premières vidéos.</p>
+        </li>
+      </ol>
+      <p class="delay"><span class="rec" aria-hidden="true"></span>Comptez environ une semaine entre votre deck et la vidéo.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap deal">
+      <h2 class="t">Gratuit, en échange de vos retours</h2>
+      <ul>
+        <li><b>Ce que vous recevez</b><span>La vidéo offerte de votre stade, à vous, à publier où vous voulez.</span></li>
+        <li><b>Ce que je vous demande</b><span>Vos retours francs à chaque étape, et votre aide pour progresser : me dire ce qui manque, ce qui vous a servi, et, si la vidéo vous plaît, me laisser la montrer.</span></li>
+        <li><b>Ce qui ne vous engage pas</b><span>Vous ne payez rien et vous n’êtes tenu à rien ensuite.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band me">
+    <div class="wrap">
+      <img src="img/logo.webp" alt="L’explorateur, la mascotte de mon atelier" width="120" height="120">
+      <div>
+        <h2 class="t">Qui je suis</h2>
+        <p>J’ai été analyste pendant un an chez Family Ventures, un club d’investisseurs à Paris. J’y ai lu des dossiers de startups et j’ai vu comment les investisseurs, puis les clients, les découvrent : vite, et rarement en entier.</p>
+        <p>Depuis, j’ai construit mon propre outil de fabrication vidéo autour de l’IA. Il me laisse faire n’importe quel style et n’importe quelle longueur, et adapter chaque vidéo à ce que le client a en tête.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="questions">
+    <div class="wrap">
+      <h2 class="t">Vos questions</h2>
+      <div class="faq">
+        <div><h3>Pourquoi c’est gratuit ?</h3><p>Je lance mon activité. Il me faut des vidéos à montrer et les retours de vrais clients pour progresser. Vous ne payez rien et vous ne vous engagez à rien.</p></div>
+        <div><h3>Combien de temps ça me prend ?</h3><p>Le temps d’envoyer votre deck, de relire un script et de regarder la vidéo. À peu près une heure en tout.</p></div>
+        <div><h3>Qu’est-ce que vous faites de mes documents ?</h3><p>Je ne les montre à personne et rien n’est publié sans votre accord. Je travaille avec des outils d’IA : dites-moi ce qui ne doit pas sortir de votre entreprise, je le laisse de côté.</p></div>
+        <div><h3>Quel style de vidéo ?</h3><p>Celui qui plaît à vos clients : 3D, schémas animés, motion design, format court ou long. Je l’adapte à votre marché et à ce que vous avez en tête.</p></div>
+        <div><h3>Combien de vidéos offertes ?</h3><p>Il n’y a pas de minimum à prendre. Le nombre de vidéos d’essai, on le décide ensemble selon votre projet.</p></div>
+        <div><h3>Et après ?</h3><p>Si vous voulez continuer : <span class="nowrap">1 500 € HT</span> la vidéo courte (jusqu’à trois minutes) et à partir de <span class="nowrap">4 000 € HT</span> la vidéo longue. Pour mes cinq premiers clients, c’est <span class="nowrap">750 €</span> et <span class="nowrap">2 000 €</span>.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band end">
+    <div class="wrap">
+      <div>
+        <h2 class="t">Vous venez de lever ?</h2>
+        <p>Envoyez-moi votre deck ou votre site. Je vous réponds sous 48 h avec une idée de vidéo pour votre stade.</p>
+      </div>
+      <a class="btn" href="https://www.linkedin.com/in/loick-senot/" rel="noopener">Écrivez-moi sur LinkedIn</a>
+    </div>
+  </section>
+</main>
+
+<footer class="band foot" style="padding-block:24px 36px">
+  <div class="wrap">
+    <span>Loïck Senot, vidéos pour startups, Île-de-France.</span>
+    <details>
+      <summary>Mentions légales et données</summary>
+      <p>Site édité par Loïck Senot, Île-de-France. Contact : par message sur LinkedIn (linkedin.com/in/loick-senot). Hébergement : GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
+      <p>Cette page ne dépose aucun cookie et ne collecte aucune donnée. Ses polices de caractères sont servies par la page elle-même.</p>
+    </details>
+  </div>
+</footer>
+
+</body>
+</html>
