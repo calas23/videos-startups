@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vidéos YouTube pour startups</title>
 <meta name="claude:search" content="Page de présentation d'un studio de vidéos YouTube pour les startups qui ont levé des fonds. Elle montre sa logique (être vu, être suivi, être acheté), une stratégie personnalisée pour chaque stade de l'entreprise (lancement, croissance, expansion) avec des vidéos pour YouTube, LinkedIn ou ailleurs, la fabrication en quatre étapes et les questions courantes ; les premières vidéos sont gratuites. Fond blanc et bleu nuit, titres serrés, violet pour les boutons. Aussi : landing page, page d'atterrissage, site vitrine.">
-<meta name="description" content="Des vidéos YouTube pour les startups qui ont levé des fonds : pour vendre, il faut d'abord être vu. Une stratégie personnalisée pour chaque stade de votre entreprise. Offre limitée : totalement gratuit pour les premiers clients.">
+<meta name="description" content="Des vidéos YouTube pour les startups qui ont levé des fonds : pour vendre, il faut d'abord être vu. Une stratégie personnalisée pour chaque stade de votre entreprise. Offre limitée : totalement gratuit pour les 5 premiers clients.">
 <link rel="icon" href="img/icone.png">
 <style>
 /* VOICE occasion : un studio qui se lance, direct et franc, à la première personne
@@ -20,7 +20,7 @@
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:24px}
+html{scroll-padding-top:84px}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.6 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit;text-underline-offset:3px}
@@ -98,15 +98,21 @@ h1.t{font-size:clamp(42px,5.4vw,70px);max-width:12em}
 .where li{font-size:13.5px;font-weight:600;line-height:1.3;padding:4px 10px;border-radius:999px;background:var(--sheet)}
 .scale{margin-top:16px;font-size:15px;color:var(--mute)}
 
-/* l'offre limitée : l'étiquette, et le bandeau sous les offres */
+/* l'offre limitée : l'étiquette, la bannière du haut qui reste visible, les trois chiffres, l'appel sous les offres */
 .tag{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;line-height:1;padding:6px 10px;border-radius:3px;background:var(--vio);color:#fff}
 .offer .tag+h2{margin-top:12px}
-.limited{margin-top:clamp(28px,3vw,44px);background:#6f00ff;color:#fff;padding:clamp(24px,3vw,38px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px clamp(24px,4vw,56px);align-items:center}
-.limited .tag{background:#fff;color:#6f00ff}
-.limited h3{font-size:clamp(28px,3.2vw,42px);margin-top:12px;color:#fff}
-.limited p{margin-top:10px;max-width:44em;font-size:17px;color:#eee4ff;text-wrap:pretty}
-.limited p strong{color:#fff}
-.btn.inv{background:#fff;color:#6f00ff;border-color:#fff}
+.offer p strong{color:var(--vio)}
+.strip{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 16px;padding:11px max(5vw,16px);background:#6f00ff;color:#fff;text-decoration:none;text-align:center}
+.strip:hover{filter:brightness(1.1)}
+.strip .tag{background:#fff;color:#6f00ff}
+.strip b{font-family:"Oswald","Arial Narrow",Arial,sans-serif;font-weight:600;font-size:clamp(18px,1.8vw,23px);line-height:1.2}
+.strip u{font-weight:700;font-size:15.5px;white-space:nowrap;text-underline-offset:3px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,36px);margin-top:clamp(36px,4.5vw,64px);padding-top:clamp(22px,2.6vw,32px);border-top:1px solid var(--line)}
+.facts b{display:block;font-family:"Oswald","Arial Narrow",Arial,sans-serif;font-weight:600;font-size:clamp(34px,3.8vw,52px);line-height:1;color:var(--vio)}
+.facts span{display:block;margin-top:8px;color:var(--mute)}
+.gift s{color:var(--mute);white-space:nowrap}
+.cta-row{margin-top:clamp(22px,2.6vw,32px);display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px}
+.cta-row p{color:var(--mute);font-size:15.5px}
 
 /* fabrication */
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,2.4vw,32px);margin-top:clamp(24px,3vw,36px)}
@@ -149,7 +155,12 @@ h1.t{font-size:clamp(42px,5.4vw,70px);max-width:12em}
 }
 @media(max-width:760px){
   .nav a:not(.btn){display:none}
-  .hero,.why,.faq,.me .wrap,.end .wrap,.limited{grid-template-columns:minmax(0,1fr)}
+  .hero,.why,.faq,.me .wrap,.end .wrap,.facts{grid-template-columns:minmax(0,1fr)}
+  .facts{gap:14px}
+  .facts li{display:grid;grid-template-columns:132px minmax(0,1fr);align-items:center;gap:12px}
+  .facts b{font-size:32px}
+  .facts span{margin-top:0}
+  .cta-row .btn{width:100%}
   .end .contact{min-width:0}
   .route{grid-template-columns:minmax(0,1fr);row-gap:0}
   .route li:not(:last-child)::after{display:block;left:34px;right:auto;top:72px;bottom:0;width:4px;height:auto}
@@ -159,6 +170,11 @@ h1.t{font-size:clamp(42px,5.4vw,70px);max-width:12em}
   .route h3{margin-top:6px}
 }
 @media(max-width:600px){
+  .strip{padding:8px 16px;gap:5px 12px}
+  .strip u{display:none}
+  .strip .tag{font-size:11px;padding:5px 8px}
+  .offer{padding:20px}
+  .btn{font-size:16px;padding:0 14px}
   .steps{grid-template-columns:minmax(0,1fr)}
   .steps li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:2px 16px}
   .steps svg{grid-row:span 2}
@@ -169,6 +185,8 @@ h1.t{font-size:clamp(42px,5.4vw,70px);max-width:12em}
 </head>
 <body>
 
+<a class="strip" href="#contact"><span class="tag">Offre limitée</span><b>Totalement gratuit pour mes 5 premiers clients</b><u>Demander ma vidéo</u></a>
+
 <header class="band" style="padding-block:0">
   <div class="wrap top">
     <a class="brand" href="#haut"><img src="img/logo.webp" alt="" width="40" height="40"><span><b>Vidéos YouTube</b><small>pour les startups qui ont levé</small></span></a>
@@ -176,7 +194,6 @@ h1.t{font-size:clamp(42px,5.4vw,70px);max-width:12em}
       <a href="#logique">La logique</a>
       <a href="#offres">Les offres</a>
       <a href="#questions">Questions</a>
-      <a class="btn" href="#contact">Me contacter</a>
     </nav>
   </div>
 </header>
@@ -186,18 +203,23 @@ h1.t{font-size:clamp(42px,5.4vw,70px);max-width:12em}
     <div class="wrap hero">
       <div>
         <h1 class="t">Vos prospects connaissent votre produit avant le premier appel.</h1>
-        <p class="lead">Je crée les vidéos YouTube des startups qui ont levé des fonds. Je vous apporte ce qui compte le plus pour vendre : <strong>l’exposition</strong>. Vous m’envoyez votre deck, je fais le reste.</p>
+        <p class="lead">Je crée les vidéos des startups qui ont levé des fonds, pour YouTube, LinkedIn ou votre site. Je vous apporte ce qui compte le plus pour vendre : <strong>l’exposition</strong>.</p>
       </div>
       <aside class="offer" id="contact" aria-labelledby="gratuit">
-        <span class="tag">Offre limitée</span>
-        <h2 class="t" id="gratuit">Totalement gratuit pour mes premiers clients</h2>
-        <p>Je démarre mon activité. En retour, je vous demande vos retours et un peu de votre temps.</p>
+        <span class="tag">Offre limitée : 5 places</span>
+        <h2 class="t" id="gratuit">Pourquoi c’est gratuit</h2>
+        <p>Je suis au début de mon activité. Ce que j’attends de vous en retour, ce n’est pas de l’argent : ce sont <strong>vos retours francs et un peu de votre temps</strong>, pour améliorer mon produit.</p>
         <div class="contact">
-          <a class="btn" href="https://www.linkedin.com/in/loick-senot/" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1v5.46h-4v-4.84c0-1.16-.02-2.64-1.6-2.64-1.62 0-1.86 1.26-1.86 2.56v4.92h-4v-11Z"/></svg>Sur LinkedIn</a>
+          <a class="btn" href="https://www.linkedin.com/in/loick-senot/" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1v5.46h-4v-4.84c0-1.16-.02-2.64-1.6-2.64-1.62 0-1.86 1.26-1.86 2.56v4.92h-4v-11Z"/></svg>Demander ma vidéo gratuite</a>
         </div>
-        <small>Envoyez-moi votre site ou votre deck. Je vous réponds sous 48 h avec une idée de vidéo.</small>
+        <small>Par message sur LinkedIn. Envoyez-moi l’adresse de votre site, je vous réponds sous 48 h avec une idée de vidéo.</small>
       </aside>
     </div>
+    <ul class="wrap facts">
+      <li><b>0 €</b><span>pour mes 5 premiers clients</span></li>
+      <li><b>1 semaine</b><span>entre votre site et votre vidéo</span></li>
+      <li><b>1 heure</b><span>de votre temps, et vous ne filmez rien</span></li>
+    </ul>
   </section>
 
   <section class="band logic" id="logique">
@@ -244,7 +266,7 @@ h1.t{font-size:clamp(42px,5.4vw,70px);max-width:12em}
           <dl><dt>La stratégie</dt><dd>Une vidéo claire, que vos premiers clients voient partout où vous les croisez.</dd>
           <dt>Les vidéos</dt><dd>La vidéo qui explique votre produit en 60 à 90 secondes, et ses extraits courts.</dd>
           <dt>Où elles passent</dt><dd><ul class="where"><li>Votre site</li><li>LinkedIn</li><li>YouTube</li><li>Vos rendez-vous</li></ul></dd></dl>
-          <div class="gift"><p><strong>Offert</strong>La vidéo entière.</p></div>
+          <div class="gift"><p><strong>Offert</strong><span>La vidéo entière <s>1 500 € HT</s></span></p></div>
         </article>
         <article class="card">
           <div class="stage"><b>Croissance</b><span>vous vendez déjà</span></div>
@@ -252,7 +274,7 @@ h1.t{font-size:clamp(42px,5.4vw,70px);max-width:12em}
           <dl><dt>La stratégie</dt><dd>Apparaître chaque semaine devant vos prospects, pour qu’ils vous connaissent avant le premier appel.</dd>
           <dt>Les vidéos</dt><dd>Le lancement de votre chaîne YouTube, des formats courts chaque semaine et des vidéos pour vos commerciaux.</dd>
           <dt>Où elles passent</dt><dd><ul class="where"><li>YouTube</li><li>LinkedIn</li><li>Instagram</li></ul></dd></dl>
-          <div class="gift"><p><strong>Offert</strong>La première vidéo de votre chaîne.</p></div>
+          <div class="gift"><p><strong>Offert</strong><span>Votre première vidéo <s>1 500 € HT</s></span></p></div>
         </article>
         <article class="card">
           <div class="stage"><b>Expansion</b><span>vous visez la première place</span></div>
@@ -260,18 +282,14 @@ h1.t{font-size:clamp(42px,5.4vw,70px);max-width:12em}
           <dl><dt>La stratégie</dt><dd>Être la chaîne que votre marché regarde pour suivre son domaine.</dd>
           <dt>Les vidéos</dt><dd>Une vidéo longue par mois et ses extraits, plus des vidéos pour recruter ou ouvrir un nouveau pays.</dd>
           <dt>Où elles passent</dt><dd><ul class="where"><li>YouTube</li><li>LinkedIn</li><li>TikTok</li><li>Instagram</li></ul></dd></dl>
-          <div class="gift"><p><strong>Offert</strong>Le premier épisode.</p></div>
+          <div class="gift"><p><strong>Offert</strong><span>Le premier épisode <s>4 000 € HT</s></span></p></div>
         </article>
       </div>
       <p class="scale">Ce sont des points de départ. Entre deux stades, ou avec un autre besoin, on construit votre stratégie ensemble.</p>
-      <aside class="limited" aria-labelledby="limitee">
-        <div>
-          <span class="tag">Offre limitée</span>
-          <h3 class="t" id="limitee">Totalement gratuit pour mes premiers clients</h3>
-          <p>Je suis au début de mon activité. Ce que j’attends de vous en retour, ce n’est pas de l’argent : ce sont <strong>vos retours francs et un peu de votre temps</strong>, pour améliorer mon produit.</p>
-        </div>
-        <a class="btn inv" href="#contact">Demander ma vidéo offerte</a>
-      </aside>
+      <div class="cta-row">
+        <a class="btn" href="https://www.linkedin.com/in/loick-senot/" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1v5.46h-4v-4.84c0-1.16-.02-2.64-1.6-2.64-1.62 0-1.86 1.26-1.86 2.56v4.92h-4v-11Z"/></svg>Demander ma vidéo gratuite</a>
+        <p>5 places. Vous ne payez rien et vous ne vous engagez à rien.</p>
+      </div>
     </div>
   </section>
 
@@ -280,7 +298,7 @@ h1.t{font-size:clamp(42px,5.4vw,70px);max-width:12em}
       <h2 class="t">Comment ça se passe</h2>
       <ol class="steps">
         <li><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><rect x="10" y="14" width="44" height="30" rx="2"/><path d="M18 36l8-9 6 6 7-9 7 12"/><path d="M26 44l-4 10M38 44l4 10M18 54h28"/></svg>
-          <h3>Vous m’envoyez votre deck</h3><p>Et votre site, ou ce que vous montrez à vos clients.</p></li>
+          <h3>Vous m’envoyez votre site</h3><p>Et votre deck, si vous en avez un.</p></li>
         <li><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M14 8h26l10 10v38H14z"/><path d="M40 8v10h10M21 28h22M21 36h22M21 44h14"/><path d="M44 40l10-10 4 4-10 10-5 1z" fill="var(--vio)" stroke="var(--vio)"/></svg>
           <h3>J’écris le script, vous le corrigez</h3><p>Rien ne se fabrique sans votre accord.</p></li>
         <li><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><rect x="8" y="24" width="48" height="30" rx="2"/><path d="M8 24l46-12 2 8"/><path d="M18 21l6 3M30 18l6 3M42 15l6 3"/><circle cx="20" cy="39" r="3" fill="var(--vio)" stroke="var(--vio)"/></svg>
@@ -288,7 +306,6 @@ h1.t{font-size:clamp(42px,5.4vw,70px);max-width:12em}
         <li><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M10 14h44v28H30l-12 10v-10h-8z"/><path d="M22 28l6 6 14-14" stroke="var(--vio)"/></svg>
           <h3>Vous la publiez, vous me dites ce qu’il faut améliorer</h3><p>C’est tout ce que je demande pour les premières.</p></li>
       </ol>
-      <p class="delay"><span class="dot" aria-hidden="true"></span>Comptez environ une semaine entre votre deck et la vidéo.</p>
     </div>
   </section>
 
@@ -306,10 +323,10 @@ h1.t{font-size:clamp(42px,5.4vw,70px);max-width:12em}
     <div class="wrap">
       <h2 class="t">Vos questions</h2>
       <div class="faq">
-        <div><h3>Pourquoi c’est gratuit ?</h3><p>Je démarre : il me faut des vidéos à montrer et les retours de vrais clients pour améliorer mon produit. Vous ne payez rien et ne vous engagez à rien. L’offre vaut pour mes premiers clients seulement.</p></div>
-        <div><h3>Combien de temps ça me prend ?</h3><p>Envoyer votre deck, relire un script, regarder la vidéo : à peu près une heure en tout.</p></div>
+        <div><h3>Et si la vidéo ne me plaît pas ?</h3><p>Vous me dites ce qui ne va pas et je la corrige. Si elle ne vous convient toujours pas, vous ne la publiez pas et vous ne me devez rien.</p></div>
+        <div><h3>Combien de temps ça me prend ?</h3><p>Envoyer votre site, relire un script, regarder la vidéo et me dire ce que vous en pensez : à peu près une heure en tout.</p></div>
         <div><h3>Et mes documents ?</h3><p>Je ne les montre à personne et rien n’est publié sans votre accord. Je travaille avec des outils d’IA : dites-moi ce qui ne doit pas sortir de votre entreprise.</p></div>
-        <div><h3>Et après les vidéos offertes ?</h3><p>Pas de minimum, le nombre de vidéos d’essai se décide ensemble. Ensuite : <span class="nowrap">1 500 € HT</span> la vidéo courte, à partir de <span class="nowrap">4 000 € HT</span> la longue (<span class="nowrap">750 €</span> et <span class="nowrap">2 000 €</span> pour mes cinq premiers clients).</p></div>
+        <div><h3>Et après la vidéo offerte ?</h3><p>Rien d’obligatoire, et le nombre de vidéos d’essai se décide ensemble. Ensuite : <span class="nowrap">1 500 € HT</span> la vidéo courte, à partir de <span class="nowrap">4 000 € HT</span> la longue. Pour mes cinq premiers clients, c’est moitié prix : <span class="nowrap">750 €</span> et <span class="nowrap">2 000 €</span>.</p></div>
       </div>
     </div>
   </section>
@@ -317,11 +334,11 @@ h1.t{font-size:clamp(42px,5.4vw,70px);max-width:12em}
   <section class="band end">
     <div class="wrap">
       <div>
-        <h2 class="t">Vous venez de lever ?</h2>
-        <p>Envoyez-moi votre deck ou votre site. Je vous réponds sous 48 h avec une idée de vidéo.</p>
+        <h2 class="t">5 places, totalement gratuites.</h2>
+        <p>Envoyez-moi l’adresse de votre site sur LinkedIn. Je vous réponds sous 48 h avec une idée de vidéo.</p>
       </div>
       <div class="contact">
-        <a class="btn" href="https://www.linkedin.com/in/loick-senot/" rel="noopener">Sur LinkedIn</a>
+        <a class="btn" href="https://www.linkedin.com/in/loick-senot/" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1v5.46h-4v-4.84c0-1.16-.02-2.64-1.6-2.64-1.62 0-1.86 1.26-1.86 2.56v4.92h-4v-11Z"/></svg>Demander ma vidéo gratuite</a>
       </div>
     </div>
   </section>
