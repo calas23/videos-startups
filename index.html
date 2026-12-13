@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vidéos YouTube pour startups</title>
 <meta name="claude:search" content="Page de présentation d'un studio de vidéos YouTube pour les startups qui ont levé des fonds. Elle montre sa logique (être vu, être suivi, être acheté), une stratégie personnalisée pour chaque stade de l'entreprise (lancement, croissance, expansion) avec des vidéos pour YouTube, LinkedIn ou ailleurs, la fabrication en quatre étapes et les questions courantes ; les premières vidéos sont gratuites. Fond blanc et bleu nuit, titres serrés, violet pour les boutons. Aussi : landing page, page d'atterrissage, site vitrine.">
-<meta name="description" content="Des vidéos YouTube pour les startups qui ont levé des fonds : pour vendre, il faut d'abord être vu. Une stratégie personnalisée pour chaque stade de votre entreprise. Les premières vidéos sont gratuites.">
+<meta name="description" content="Des vidéos YouTube pour les startups qui ont levé des fonds : pour vendre, il faut d'abord être vu. Une stratégie personnalisée pour chaque stade de votre entreprise. Offre limitée : totalement gratuit pour les premiers clients.">
 <link rel="icon" href="img/icone.png">
 <style>
 /* VOICE occasion : un studio qui se lance, direct et franc, à la première personne
@@ -98,6 +98,16 @@ h1.t{font-size:clamp(42px,5.4vw,70px);max-width:12em}
 .where li{font-size:13.5px;font-weight:600;line-height:1.3;padding:4px 10px;border-radius:999px;background:var(--sheet)}
 .scale{margin-top:16px;font-size:15px;color:var(--mute)}
 
+/* l'offre limitée : l'étiquette, et le bandeau sous les offres */
+.tag{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;line-height:1;padding:6px 10px;border-radius:3px;background:var(--vio);color:#fff}
+.offer .tag+h2{margin-top:12px}
+.limited{margin-top:clamp(28px,3vw,44px);background:#6f00ff;color:#fff;padding:clamp(24px,3vw,38px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px clamp(24px,4vw,56px);align-items:center}
+.limited .tag{background:#fff;color:#6f00ff}
+.limited h3{font-size:clamp(28px,3.2vw,42px);margin-top:12px;color:#fff}
+.limited p{margin-top:10px;max-width:44em;font-size:17px;color:#eee4ff;text-wrap:pretty}
+.limited p strong{color:#fff}
+.btn.inv{background:#fff;color:#6f00ff;border-color:#fff}
+
 /* fabrication */
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,2.4vw,32px);margin-top:clamp(24px,3vw,36px)}
 .steps svg{width:56px;height:56px}
@@ -139,7 +149,7 @@ h1.t{font-size:clamp(42px,5.4vw,70px);max-width:12em}
 }
 @media(max-width:760px){
   .nav a:not(.btn){display:none}
-  .hero,.why,.faq,.me .wrap,.end .wrap{grid-template-columns:minmax(0,1fr)}
+  .hero,.why,.faq,.me .wrap,.end .wrap,.limited{grid-template-columns:minmax(0,1fr)}
   .end .contact{min-width:0}
   .route{grid-template-columns:minmax(0,1fr);row-gap:0}
   .route li:not(:last-child)::after{display:block;left:34px;right:auto;top:72px;bottom:0;width:4px;height:auto}
@@ -179,8 +189,9 @@ h1.t{font-size:clamp(42px,5.4vw,70px);max-width:12em}
         <p class="lead">Je crée les vidéos YouTube des startups qui ont levé des fonds. Je vous apporte ce qui compte le plus pour vendre : <strong>l’exposition</strong>. Vous m’envoyez votre deck, je fais le reste.</p>
       </div>
       <aside class="offer" id="contact" aria-labelledby="gratuit">
-        <h2 class="t" id="gratuit">Les premières vidéos sont gratuites</h2>
-        <p>Je lance mon activité. En échange, je vous demande vos retours francs et votre aide pour progresser.</p>
+        <span class="tag">Offre limitée</span>
+        <h2 class="t" id="gratuit">Totalement gratuit pour mes premiers clients</h2>
+        <p>Je démarre mon activité. En retour, je vous demande vos retours et un peu de votre temps.</p>
         <div class="contact">
           <a class="btn" href="https://www.linkedin.com/in/loick-senot/" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1v5.46h-4v-4.84c0-1.16-.02-2.64-1.6-2.64-1.62 0-1.86 1.26-1.86 2.56v4.92h-4v-11Z"/></svg>Sur LinkedIn</a>
         </div>
@@ -253,6 +264,14 @@ h1.t{font-size:clamp(42px,5.4vw,70px);max-width:12em}
         </article>
       </div>
       <p class="scale">Ce sont des points de départ. Entre deux stades, ou avec un autre besoin, on construit votre stratégie ensemble.</p>
+      <aside class="limited" aria-labelledby="limitee">
+        <div>
+          <span class="tag">Offre limitée</span>
+          <h3 class="t" id="limitee">Totalement gratuit pour mes premiers clients</h3>
+          <p>Je suis au début de mon activité. Ce que j’attends de vous en retour, ce n’est pas de l’argent : ce sont <strong>vos retours francs et un peu de votre temps</strong>, pour améliorer mon produit.</p>
+        </div>
+        <a class="btn inv" href="#contact">Demander ma vidéo offerte</a>
+      </aside>
     </div>
   </section>
 
@@ -287,7 +306,7 @@ h1.t{font-size:clamp(42px,5.4vw,70px);max-width:12em}
     <div class="wrap">
       <h2 class="t">Vos questions</h2>
       <div class="faq">
-        <div><h3>Pourquoi c’est gratuit ?</h3><p>Je lance mon activité : il me faut des vidéos à montrer et les retours de vrais clients. Vous ne payez rien et ne vous engagez à rien.</p></div>
+        <div><h3>Pourquoi c’est gratuit ?</h3><p>Je démarre : il me faut des vidéos à montrer et les retours de vrais clients pour améliorer mon produit. Vous ne payez rien et ne vous engagez à rien. L’offre vaut pour mes premiers clients seulement.</p></div>
         <div><h3>Combien de temps ça me prend ?</h3><p>Envoyer votre deck, relire un script, regarder la vidéo : à peu près une heure en tout.</p></div>
         <div><h3>Et mes documents ?</h3><p>Je ne les montre à personne et rien n’est publié sans votre accord. Je travaille avec des outils d’IA : dites-moi ce qui ne doit pas sortir de votre entreprise.</p></div>
         <div><h3>Et après les vidéos offertes ?</h3><p>Pas de minimum, le nombre de vidéos d’essai se décide ensemble. Ensuite : <span class="nowrap">1 500 € HT</span> la vidéo courte, à partir de <span class="nowrap">4 000 € HT</span> la longue (<span class="nowrap">750 €</span> et <span class="nowrap">2 000 €</span> pour mes cinq premiers clients).</p></div>
